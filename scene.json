@@ -24,10 +24,14 @@
                    "video_size": [1440, 1080] },
 
     "wire": { "r": 0.004, "color": [0.05, 0.05, 0.05],
-              "points": [[0.00, 0.015, 1.0675], [0.02, 0.030, 0.60], [0.05, 0.080, 0.004],
-                         [0.50, 0.850, 0.004], [0.83, 0.900, 0.004], [0.83, 0.900, 0.30],
-                         [0.83, 0.800, 0.48], [0.83, 0.755, 0.50]],
-              "start_on": "bottom edge of collage_frame", "end_on": "front AV jack of tv_case, below the screen" }
+              "points": [[0.00, 0.015, 1.0675], [0.02, 0.030, 0.60], [0.05, 0.080, 0.062],
+                         [0.055, 0.084, 0.032], [0.069, 0.090, 0.012], [0.095, 0.10, 0.004],
+                         [0.42, 0.155, 0.004], [0.62, 0.18, 0.004], [0.675, 0.19, 0.011],
+                         [0.71, 0.195, 0.032], [0.73, 0.20, 0.070], [0.74, 0.205, 0.13],
+                         [0.745, 0.22, 0.36], [0.745, 0.24, 0.50], [0.745, 0.25, 0.54],
+                         [0.745, 0.265, 0.565], [0.745, 0.29, 0.58], [0.745, 0.315, 0.585],
+                         [0.745, 0.35, 0.585]],
+              "start_on": "bottom edge of collage_frame", "end_on": "rear panel of tv_case" }
   },
 
   "cameras": {
@@ -55,7 +59,7 @@
     "stool.seat_centre_xy":     "80 cm right of the collage centre, 55 cm out from the wall: 'down and across'. Ask where it stands.",
     "tv_case":                  "Panasonic 17-inch reference photo he gave (black case, front AV jacks). The scenario text says beige; the real TV is still on 'Waiting on Mohammad'.",
     "tv_screen":                "34 x 25.5 cm visible 4:3 picture, matches 'roughly 35 cm wide'. Measure the glass.",
-    "wire":                     "8 mm black cable, falls from the frame's bottom edge, crosses the floor in front of the stool and rises to the front AV jack. Ask which wire and which jack.",
+    "wire":                     "8 mm black cable, falls from the frame's bottom edge, runs behind the stool and bends into the rear panel. Exact socket position assumed.",
     "tv_screen.video":          "C6 is the latest review render, NOT his pick. Swap this one line when he picks."
   }
 }

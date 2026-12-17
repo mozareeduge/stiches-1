@@ -21,7 +21,7 @@ Metres, **Z up**. X runs along the wall, to the right for a visitor facing it. Y
 | Collage | 1.00 × 0.815 m, centre 1.50 m high, in a 25 mm black frame, 35 mm deep |
 | Stool | 45 cm high, 38 cm square, 80 cm right of the collage centre and 55 cm out from the wall |
 | TV | 43 × 40 × 40 cm black case (the Panasonic 17″ he sent), 34 × 25.5 cm 4:3 screen |
-| Wire | 8 mm black. It falls from the frame's bottom edge, crosses the floor in front of the stool and rises to the front AV jack below the screen, so the Exit B collapse lands where the wire really enters |
+| Wire | 8 mm black. It falls from the frame's bottom edge, runs along the floor behind the stool and curves into the rear panel |
 | Screen video | `Kashan-TouchDesigner-43-C6-review.mp4` (latest review, **not his pick**: swap that one line in scene.json when he picks) |
 
 ## Steps
@@ -98,4 +98,4 @@ A local `viewer.html` (three.js) that loads `build/room.glb`, puts the same two 
 | A permissive Sculta eval slipping through | eval.log must record `--strict`, and every report must be WT=ok NM=0 |
 
 ## Waiting on him (each one is a line in scene.json)
-Real collage size and frame · hanging height · the real TV (model, case colour, screen glass size, which input: front AV or rear) · the stool and where it stands · the wire and where it leaves the frame · which render plays on the TV (B, C5 or C6).
+Real collage size and frame · hanging height · the real TV (model, case colour, screen glass size, rear socket position) · the stool and where it stands · the wire and where it leaves the frame · which render plays on the TV (B, C5 or C6).

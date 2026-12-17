@@ -52,9 +52,9 @@ python -I live/kashan-room-3d/make_room.py
 4. `collage_frame.centre.z` — hanging height (currently 1.50 m).
 5. `stool` — size/seat height/position (currently 45 cm, 38 cm, 0.80/0.55).
 6. `stool.seat_centre_xy` — where it stands (currently 0.80 m right, 0.55 m out).
-7. `tv_case` — model/case colour/screen glass/input (currently Panasonic 17″ black, front AV).
+7. `tv_case` — model/case colour/screen glass/input (currently Panasonic 17″ black, rear input).
 8. `tv_screen` — visible glass size (currently 340 × 255 mm, 4:3).
-9. `wire` — type/jack and where it leaves the frame (currently 8 mm black, front AV jack).
+9. `wire` — type/jack and where it leaves the frame (currently 8 mm black, rear input).
 10. `tv_screen.video` — which render plays (currently C6, not his pick).
 
 ## Waiting on you
