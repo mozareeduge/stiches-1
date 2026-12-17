@@ -30,6 +30,7 @@ button.active{border-color:#0b6;background:#0a3;color:#fff}
 </div>
 <div id="hint">Drag to orbit • wheel to zoom • right-drag to pan • muted</div>
 <canvas id="canvas"></canvas>
+<video id="screen" muted loop playsinline style="display:none"></video>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.168.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.168.0/examples/jsm/"}}
 </script>
@@ -80,17 +81,17 @@ function facingRoom(w, h, material, centre) {
   return m;
 }
 
-let loaded = 0, total = 3, ready = false;
+let ready = false, needsRender = true;
 const loadEl = document.getElementById('load');
 const loadTxt = document.getElementById('loadtxt');
+let need = 2, got = 0;
 function markLoaded() {
-  loaded++;
-  loadTxt.textContent = `Loading… ${Math.round((loaded / total) * 100)}%`;
-  if (loaded >= total && !ready) {
+  got++;
+  loadTxt.textContent = `Loading… ${Math.round((got / need) * 100)}%`;
+  if (got >= need && !ready) {
     ready = true;
     loadEl.style.display = 'none';
     setCam('front');
-    needsRender = true;
   }
 }
 
@@ -115,21 +116,17 @@ const collage = facingRoom(C.collage.w, C.collage.h, new THREE.MeshStandardMater
 collage.receiveShadow = true;
 scene.add(collage);
 
-const video = document.createElement('video');
-video.muted = true;
-video.loop = true;
-video.playsInline = true;
-video.preload = 'auto';
+const video = document.getElementById('screen');
 video.src = 'textures/viewer/screen-loop.mp4';
 const vtex = new THREE.VideoTexture(video);
 vtex.colorSpace = THREE.SRGBColorSpace;
 vtex.minFilter = THREE.LinearFilter;
 scene.add(facingRoom(C.screen.w, C.screen.h, new THREE.MeshBasicMaterial({ map: vtex }), C.screen.centre));
+function playVideo() { video.play().catch(() => {}); }
+video.addEventListener('loadeddata', playVideo);
+if (video.readyState >= 2) playVideo();
 
-video.addEventListener('loadeddata', () => { video.play().catch(() => {}); markLoaded(); });
-video.addEventListener('error', (err) => { console.error('video error', err); markLoaded(); });
-
-let orbiting = false, t0 = 0, needsRender = true;
+let orbiting = false, t0 = 0;
 function setCam(name) {
   document.querySelectorAll('#ui button').forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
   orbiting = name === 'orbit';
