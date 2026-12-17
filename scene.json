@@ -1,0 +1,61 @@
+{
+  "about": "The one source of every number in the Kashan room model. Sculta scripts, the TouchDesigner builder and the check all read this file; nobody types a dimension anywhere else. Change a number here, never in a script.",
+  "units": "m",
+  "axes": "Z up. X runs along the wall, to the right for a visitor facing it. Y comes out of the wall into the room. Origin = the floor at the wall face, straight below the collage centre. TouchDesigner is Y up: its builder converts (x, y, z) -> (x, z, -y) once, on the parent COMP, and nowhere else.",
+  "fps": 24,
+  "loop_frames": 768,
+  "tolerance_m": 0.002,
+
+  "parts": {
+    "wall":  { "box_min": [-2.0, -0.15, 0.0], "box_max": [2.0, 0.0, 3.0], "color": [0.93, 0.92, 0.89] },
+    "floor": { "box_min": [-2.0, 0.0, -0.02], "box_max": [2.0, 4.5, 0.0], "color": [0.42, 0.41, 0.40] },
+
+    "collage_frame": { "centre": [0.0, 0.0175, 1.50], "outer_w": 1.05, "outer_h": 0.865, "depth": 0.035, "border": 0.025, "color": [0.12, 0.12, 0.12] },
+    "collage_image": { "centre": [0.0, 0.030, 1.50], "w": 1.00, "h": 0.815,
+                       "source": "../../references/2026-12-11-tv-version/IMG_3362.heic",
+                       "texture": "textures/IMG_3362-wall.png" },
+
+    "stool": { "seat_centre_xy": [0.80, 0.55], "seat_top_z": 0.45, "seat_w": 0.38, "seat_d": 0.38, "seat_t": 0.03,
+               "leg_r": 0.015, "leg_inset": 0.03, "color": [0.36, 0.25, 0.16] },
+
+    "tv_case":   { "box_min": [0.585, 0.35, 0.45], "box_max": [1.015, 0.75, 0.85], "color": [0.09, 0.09, 0.10] },
+    "tv_screen": { "centre": [0.80, 0.752, 0.68], "w": 0.340, "h": 0.255,
+                   "video": "../kashan-live-2026-12-10/Kashan-TouchDesigner-43-C6-review.mp4",
+                   "video_size": [1440, 1080] },
+
+    "wire": { "r": 0.004, "color": [0.05, 0.05, 0.05],
+              "points": [[0.00, 0.015, 1.0675], [0.02, 0.030, 0.60], [0.05, 0.080, 0.004],
+                         [0.50, 0.850, 0.004], [0.83, 0.900, 0.004], [0.83, 0.900, 0.30],
+                         [0.83, 0.800, 0.48], [0.83, 0.755, 0.50]],
+              "start_on": "bottom edge of collage_frame", "end_on": "front AV jack of tv_case, below the screen" }
+  },
+
+  "cameras": {
+    "front":         { "eye": [0.30, 4.20, 1.25], "target": [0.35, 0.00, 0.88], "fov_deg": 58,
+                       "must_see": ["collage_frame", "tv_screen", "wire_all"] },
+    "three_quarter": { "eye": [-1.60, 3.60, 1.40], "target": [0.30, 0.30, 1.02], "fov_deg": 54,
+                       "must_see": ["collage_frame", "tv_screen"] },
+    "tv_close":      { "eye": [0.55, 2.30, 1.00], "target": [0.45, 0.30, 0.92], "fov_deg": 56,
+                       "must_see": ["tv_screen", "collage_image_bottom_half"] },
+    "wire_side":     { "eye": [1.90, 3.80, 1.20], "target": [0.40, 0.30, 0.90], "fov_deg": 62,
+                       "must_see": ["collage_frame", "tv_case", "wire_all"] }
+  },
+  "walkthrough": { "from": "front", "to": "tv_close", "ease": "smoothstep", "frames": 768,
+                   "note": "one loop: walkthrough frame N shows score frame N on the screen, sound from the same file" },
+  "image_size": [1920, 1080],
+  "still_score_frame": 380,
+  "fov_note": "fov_deg is the HORIZONTAL angle. In TouchDesigner set Camera COMP viewanglemethod to horizontal FOV before fov.",
+
+  "assumed": {
+    "collage_image.w":          "'about 1 m x 1 m' (wiki/decisions.md 2026-12-11). Measure the sheet.",
+    "collage_image.h":          "w x photo aspect (IMG_3362 preview 1200x978). Measure the sheet.",
+    "collage_frame":            "a frame is mentioned, its section is not: 25 mm border, 35 mm deep, black. Look at the real frame.",
+    "collage_frame.centre.z":   "1.50 m, common gallery hanging centre. Ask the venue.",
+    "stool":                    "45 cm high, 38 cm square seat, wood. Measure the real stool.",
+    "stool.seat_centre_xy":     "80 cm right of the collage centre, 55 cm out from the wall: 'down and across'. Ask where it stands.",
+    "tv_case":                  "Panasonic 17-inch reference photo he gave (black case, front AV jacks). The scenario text says beige; the real TV is still on 'Waiting on Mohammad'.",
+    "tv_screen":                "34 x 25.5 cm visible 4:3 picture, matches 'roughly 35 cm wide'. Measure the glass.",
+    "wire":                     "8 mm black cable, falls from the frame's bottom edge, crosses the floor in front of the stool and rises to the front AV jack. Ask which wire and which jack.",
+    "tv_screen.video":          "C6 is the latest review render, NOT his pick. Swap this one line when he picks."
+  }
+}

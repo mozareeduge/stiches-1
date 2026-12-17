@@ -1,0 +1,75 @@
+eval.log - this run - Sculta strict evals for kashan-room-3d (commands and output in order)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --scene --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\room.glb" --render "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\preview.png" --draw "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\blueprint.svg" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\room.sculta"
+OK [44.07ms] parts=6
+- collage_frame: V=32 F=24 WT=ok NM=0 B=0 g=1 vol=0.00326 bbox=[-0.53,0.00,1.07]..[0.53,0.04,1.93] size=[1.05,0.04,0.87]
+  tags: back(8) bottom(2) front(8) left(2) right(2) top(2)
+- floor: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.360 bbox=[-2.00,0.00,-0.02]..[2.00,4.50,0.00] size=[4.00,4.50,0.02]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- stool: V=270 F=536 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.61,0.36,0.00]..[0.99,0.74,0.45] size=[0.38,0.38,0.45]
+  tags: back(2) bottom(270) front(2) left(2) right(2) side(256) top(2)
+- tv_case: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.069 bbox=[0.58,0.35,0.45]..[1.01,0.75,0.85] size=[0.43,0.40,0.40]
+  tags: bevel(10) bottom(1) side(8) top(1)
+- wall: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.800 bbox=[-2.00,-0.15,0.00]..[2.00,0.00,3.00] size=[4.00,0.15,3.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+- wire: V=96 F=86 WT=ok NM=0 B=0 g=0 vol=1.37e-4 bbox=[-0.00,0.01,0.00]..[0.83,0.90,1.07] size=[0.84,0.89,1.07]
+  tags: cap_end(1) cap_start(1) tube(84)
+diff: +collage_frame (vol=0.00326); +floor (vol=0.360); +stool (vol=0.00551); +tv_case (vol=0.069); +wall (vol=1.800); +wire (vol=1.37e-4)
+lint[WARN|THIN_WALL]: floor: paper-thin geometry (wall_proxy=0.0033 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: floor: extreme aspect ratio (225.0:1 > 200.0:1)
+lint[WARN|THIN_WALL]: wire: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\wall.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\wall.sculta"
+OK [15.57ms] parts=1
+- result: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=1.800 bbox=[-2.00,-0.15,0.00]..[2.00,0.00,3.00] size=[4.00,0.15,3.00]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+diff: +result (vol=1.800)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\floor.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\floor.sculta"
+OK [28.45ms] parts=1
+- result: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=0.360 bbox=[-2.00,0.00,-0.02]..[2.00,4.50,0.00] size=[4.00,4.50,0.02]
+  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)
+diff: +result (vol=0.360)
+lint[WARN|THIN_WALL]: result: paper-thin geometry (wall_proxy=0.0033 < 0.0050)
+lint[WARN|EXTREME_ASPECT]: result: extreme aspect ratio (225.0:1 > 200.0:1)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\collage_frame.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\collage_frame.sculta"
+OK [26.19ms] parts=1
+- result: V=32 F=24 WT=ok NM=0 B=0 g=1 vol=0.00326 bbox=[-0.53,0.00,1.07]..[0.53,0.04,1.93] size=[1.05,0.04,0.87]
+  tags: back(8) bottom(2) front(8) left(2) right(2) top(2)
+diff: +result (vol=0.00326)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\stool.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\stool.sculta"
+OK [45.03ms] parts=1
+- result: V=270 F=536 WT=ok NM=0 B=0 g=0 vol=0.00551 bbox=[0.61,0.36,0.00]..[0.99,0.74,0.45] size=[0.38,0.38,0.45]
+  tags: back(2) bottom(270) front(2) left(2) right(2) side(256) top(2)
+diff: +result (vol=0.00551)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\tv_case.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\tv_case.sculta"
+OK [19.97ms] parts=1
+- result: V=16 F=10 WT=ok NM=0 B=0 g=0 vol=0.069 bbox=[0.58,0.35,0.45]..[1.01,0.75,0.85] size=[0.43,0.40,0.40]
+  tags: bevel(10) bottom(1) side(8) top(1)
+diff: +result (vol=0.069)
+
+(exit=0)
+
+$ "C:\Program Files\nodejs\npx.cmd" -y sculta-3d@0.4.7 eval --strict --critique --out "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\wire.obj" "C:\Users\Zarinpal\Documents\01 Art & Literature\Studio\stiches\live\kashan-room-3d\build\parts\wire.sculta"
+OK [15.41ms] parts=1
+- result: V=96 F=86 WT=ok NM=0 B=0 g=0 vol=1.37e-4 bbox=[-0.00,0.01,0.00]..[0.83,0.90,1.07] size=[0.84,0.89,1.07]
+  tags: cap_end(1) cap_start(1) tube(84)
+diff: +result (vol=1.37e-4)
+lint[WARN|THIN_WALL]: result: paper-thin geometry (wall_proxy=0.0024 < 0.0050)
+
+(exit=0)
+
+# OBJ axis convention: Z-up (scene.json space). X along the wall, Y out of the wall, Z up.
