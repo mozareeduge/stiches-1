@@ -3,12 +3,11 @@
 python -I make_viewer.py      (from this folder or anywhere)
 
 Writes textures/viewer/collage.jpg and textures/viewer/screen-loop.mp4 (small derived copies; the HEIC and the
-score render stay untouched), then viewer.html which references those assets by relative URL so the HTML
-stays tiny, caches on the browser and loads progressively — far lighter on mobile than base64 embedding.
+score render stay untouched), then viewer.html with everything embedded so it opens from file:// with a double-click.
 An existing viewer.html is kept as viewer-prev-<date>[-n].html, never overwritten.
 Coordinates: scene.json is Z up; three.js is Y up. One conversion, (x, y, z) -> (x, z, -y), done in the page by toThree().
 """
-import datetime, json, shutil, subprocess, sys
+import base64, datetime, json, shutil, subprocess, sys
 from pathlib import Path
 from PIL import Image
 
@@ -41,11 +40,15 @@ config = {
 }
 
 
+def b64(path, mime):
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 page = (HERE / "viewer.template.html").read_text(encoding="utf-8")
 page = (page.replace("__CONFIG__", json.dumps(config))
-            .replace("__GLB__", "build/room.glb")
-            .replace("__COLLAGE__", "textures/viewer/collage.jpg")
-            .replace("__SCREEN__", "textures/viewer/screen-loop.mp4"))
+            .replace("__GLB__", b64(HERE / "build" / "room.glb", "model/gltf-binary"))
+            .replace("__COLLAGE__", b64(jpg, "image/jpeg"))
+            .replace("__SCREEN__", b64(vid, "video/mp4")))
 
 dst = HERE / "viewer.html"
 if dst.exists():
